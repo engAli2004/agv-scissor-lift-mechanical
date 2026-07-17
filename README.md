@@ -69,10 +69,6 @@ so at θ = 20° the required pull force is heavily amplified — this sized the 
 
 The kinematic model was validated in **MATLAB/Simulink** (discrete integration, Ts = 0.001 s) before any part was printed: equal wheel velocities produce a straight trajectory, differential velocities the expected planar curve — confirming the 60 RPM target maps to controlled spatial motion.
 
-<p align="center">
-  <img src="media/simulink_trajectories.png" alt="Simulink trajectory validation" width="650">
-</p>
-
 <img width="1820" height="603" alt="simulation" src="https://github.com/user-attachments/assets/bcc065b8-5d98-4993-b1ee-c0c3fded3a27" />
 <img width="1426" height="520" alt="Simulink_model" src="https://github.com/user-attachments/assets/3e8b447a-8a97-432a-9808-fea3e784daeb" />
 
