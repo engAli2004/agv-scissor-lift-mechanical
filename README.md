@@ -26,10 +26,10 @@ This repository covers the **mechanical subsystem**: the mobile base and the lif
 | Chassis footprint | ≤ 400 × 300 mm | 400 × 300 mm |
 | Payload tray | 200 × 85 × 15 mm | 200 × 85 × 15 mm |
 | Operational payload | 1–2 kg | ✔ |
-| Maximum design load | 4–5 kg | ✔ (validated by load test) |
+| Maximum design load | 4–5 kg | 4 kg load test passed (5 kg not yet tested) |
 | Vertical stroke | ≥ 100 mm | 100 mm (measured) |
 | Transit speed | Stable with elevated payload | 0.25 m/s (60 RPM, PWM-limited) |
-| Structural Factor of Safety | ≥ 2.5 | ✔ (after steel pivot upgrade) |
+| Structural Factor of Safety | ≥ 2.5 | Pins: ≥ 2.5 after steel upgrade (see 5); PLA links and plates not yet checked |
 
 ## 3. Design process
 
@@ -60,14 +60,14 @@ The defining challenge is the collapsed state: the horizontal cable force scales
 
 $$F_h = \frac{W}{\tan(\theta)}$$
 
-so at θ = 20° the required pull force is heavily amplified — this sized the winch motor torque (12 V, 22 RPM geared motor driving a custom spool).
+so at θ = 20° the required pull force is heavily amplified: with the 4 kg test load (W ≈ 39 N), F_h ≈ 108 N at 20° versus ≈ 14 N at 70°, about 7.5 times more. This sized the winch motor torque (12 V, 22 RPM geared motor driving a custom spool).
 <img width="483" height="317" alt="ScissorLift_kinematics" src="https://github.com/user-attachments/assets/a70c6bae-dbeb-4bc8-8c3c-06b330bb2b0e" />
 
 
 
 ### 3.3 Simulation before fabrication
 
-The kinematic model was validated in **MATLAB/Simulink** (discrete integration, Ts = 0.001 s) before any part was printed: equal wheel velocities produce a straight trajectory, differential velocities the expected planar curve — confirming the 60 RPM target maps to controlled spatial motion.
+The kinematic model was checked in **MATLAB/Simulink** (discrete integration, Ts = 0.001 s) before any part was printed: equal wheel velocities produce a straight trajectory and different velocities the expected planar curve. This is a qualitative check of the model; the robot's real trajectory was not measured against it.
 
 <img width="1820" height="603" alt="simulation" src="https://github.com/user-attachments/assets/bcc065b8-5d98-4993-b1ee-c0c3fded3a27" />
 <img width="1426" height="520" alt="Simulink_model" src="https://github.com/user-attachments/assets/3e8b447a-8a97-432a-9808-fea3e784daeb" />
@@ -105,16 +105,18 @@ $$\tau = \frac{V}{A}$$
 
 the internal shear force at the central pivots exceeded the ultimate shear strength of FDM-printed PLA — worst along the anisotropic layer-adhesion lines inherent to 3D printing.
 
-**Fix.** PLA pins replaced with solid steel rods. Re-test under the full 4 kg design load confirmed **FoS ≥ 2.5** with no measurable deformation.
+**Fix.** PLA pins replaced with solid steel rods. The 4 kg re-test passed with no visible deformation of the pins.
 
-**Bonus finding — tolerance stack-up.** Theory predicted an 83–94 mm stroke; the measured stroke was ~100 mm. The extra travel came from slot over-travel (±0.2 mm FDM accuracy), pin–hole running clearance, and PLA micro-compliance under load — a useful real-world lesson in why assemblies never match ideal geometry.
+**Pin safety factor.** FoS = τ_allow / (V / A), with V the shear force on the central pivot at θ = 20°, A = π d²/4 the pin cross-section, and τ_allow the shear strength of the steel rod. The pin diameter and steel grade were not recorded in the report, so the FoS is not quantified here; the 4 kg re-test is the validation.
+
+**Bonus finding — tolerance stack-up.** Theory predicted an 83–94 mm stroke (140 mm × (sin 70° − sin 20°) ≈ 84 mm for the ideal linkage); the measured stroke was ~100 mm. The extra travel came from slot over-travel (±0.2 mm FDM accuracy), pin–hole running clearance, and PLA micro-compliance under load — a useful real-world lesson in why assemblies never match ideal geometry.
 
 ## 6. Results
 
 - ✔ Stable transit at **0.25 m/s** with payload elevated
 - ✔ **100 mm** measured vertical stroke (requirement: ≥ 100 mm)
-- ✔ **4 kg load test passed** after steel pivot upgrade, FoS ≥ 2.5
-- ✔ Kinematic model validated in simulation and confirmed on hardware
+- ✔ **4 kg load test passed** after the steel pivot upgrade
+- ✔ Kinematic model checked in simulation; the robot drove as expected in straight lines and arcs (trajectory not measured)
 
 ## 7. Full system & team
 
@@ -136,3 +138,17 @@ Supervisor: Dr. Tina Yaacoub — Université Saint-Joseph de Beyrouth, École Su
 - Replace winch + cable with a linear actuator or lead screw for closed-loop vertical positioning
 - Migrate structural plates and links from PLA to CNC-machined aluminum for higher payload capacity
 - High-resolution encoders + PID wheel control to correct trajectory drift from floor friction and shifting center of gravity
+
+## 9. Files in this repository
+| Path | Contents |
+|---|---|
+| `AGV/CAD/AGV_FinalDesign.SLDASM` | SolidWorks assembly of the final design |
+| `AGV/CAD/*.PNG` | Renders of the model and the pin redesign |
+| `AGV/MATLAB Simulation/ddrKINEMATICS.m` | Parameters for the differential-drive model (wheel radius 0.04 m, wheel base 0.26 m) |
+| `AGV/MATLAB Simulation/DDR_Simulink.slx` | Simulink model of the differential-drive kinematics |
+| `AGV_Final_Report.pdf` | Full team report (all subsystems) |
+
+Note: a SolidWorks assembly needs its part files (`.SLDPRT`) to open with geometry. The renders in `AGV/CAD/` show the geometry.
+
+## License
+MIT. See [LICENSE](LICENSE).
