@@ -5,7 +5,7 @@ https://github.com/user-attachments/assets/7626c9b0-1762-4b5e-bbbd-71423b213190
 https://github.com/user-attachments/assets/ef22e6d3-2c4c-46fe-b234-27e6620262a9
 
 
-> Mechanical subsystem of an Autonomous Guided Vehicle (AGV) with integrated payload lift — designed, simulated, fabricated, load-tested, and iterated as part of a six-member multidisciplinary B.Eng project at Université Saint-Joseph de Beyrouth (ESIB), April 2026.
+> Mechanical subsystem of an Autonomous Guided Vehicle (AGV) with integrated payload lift — designed, simulated, fabricated, load-tested, and iterated as part of a six-member multidisciplinary project in the Mechanical Engineering program at Université Saint-Joseph de Beyrouth (ESIB), April 2026.
 
 **My role:** Mechanical lead — chassis and scissor-lift design (SolidWorks), differential-drive and scissor-lift kinematics, MATLAB/Simulink simulation, motor and actuation selection, FDM fabrication, structural load testing, and failure analysis & redesign.
 
